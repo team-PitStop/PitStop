@@ -1,4 +1,5 @@
 package com.pitstop.backend.maintenance;
+import com.pitstop.backend.guest.GuestService;
 import com.pitstop.backend.user.UserRepository;
 import com.pitstop.backend.vehicle.VehicleRepository;
 import com.pitstop.backend.vehicle.VehicleShareRepository;
@@ -15,13 +16,16 @@ public class ServiceEntryController {
     private final VehicleRepository vehicleRepository;
     private final VehicleShareRepository shareRepository;
     private final UserRepository userRepository;
+    private final GuestService guestService;
 
     public ServiceEntryController(ServiceEntryRepository repo, VehicleRepository vehicleRepository, 
-                                 VehicleShareRepository shareRepository, UserRepository userRepository) {
+                                 VehicleShareRepository shareRepository, UserRepository userRepository,
+                                 GuestService guestService) {
         this.repo = repo;
         this.vehicleRepository = vehicleRepository;
         this.shareRepository = shareRepository;
         this.userRepository = userRepository;
+        this.guestService = guestService;
     }
 
     private Long getUserId(Authentication authentication) {
@@ -78,6 +82,7 @@ public class ServiceEntryController {
     public ServiceEntryDTO add(@PathVariable Long vehicleId, @RequestBody ServiceEntry serviceEntry, Authentication authentication) {
         Long userId = getUserId(authentication);
         ensureCanViewAndCreate(vehicleId, userId);
+        guestService.checkEntryLimit(authentication, userId);
         
         serviceEntry.setId(null);
         serviceEntry.setVehicleId(vehicleId);

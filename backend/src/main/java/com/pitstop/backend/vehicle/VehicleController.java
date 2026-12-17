@@ -1,5 +1,6 @@
 package com.pitstop.backend.vehicle;
 
+import com.pitstop.backend.guest.GuestService;
 import com.pitstop.backend.user.User;
 import com.pitstop.backend.user.UserRepository;
 import org.springframework.http.HttpStatus;
@@ -20,12 +21,14 @@ public class VehicleController {
     private final VehicleRepository repo;
     private final UserRepository userRepository;
     private final VehicleShareRepository shareRepository;
+    private final GuestService guestService;
 
     public VehicleController(VehicleRepository repo, UserRepository userRepository,
-                             VehicleShareRepository shareRepository) {
+                             VehicleShareRepository shareRepository, GuestService guestService) {
         this.repo = repo;
         this.userRepository = userRepository;
         this.shareRepository = shareRepository;
+        this.guestService = guestService;
     }
 
     private Long getUserId(Authentication authentication) {
@@ -98,6 +101,7 @@ public class VehicleController {
 
     @PostMapping("/{id}/share")
     public ResponseEntity<Void> share(@PathVariable Long id, @RequestBody ShareRequest request, Authentication authentication) {
+        guestService.requireAccount(authentication); // sharing reaches real people
         Long ownerId = getUserId(authentication);
         repo.findByIdAndUserId(id, ownerId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
@@ -140,7 +144,9 @@ public class VehicleController {
 
     @PostMapping
     public Vehicle add(@RequestBody Vehicle vehicle, Authentication authentication) {
-        vehicle.setUserId(getUserId(authentication));
+        Long userId = getUserId(authentication);
+        guestService.checkVehicleLimit(authentication, userId);
+        vehicle.setUserId(userId);
         return repo.save(vehicle);
     }
 

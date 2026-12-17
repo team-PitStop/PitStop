@@ -41,7 +41,7 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 // Public: you don't have a token yet when you register or log in.
-                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/health").permitAll()
+                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/guest", "/api/health").permitAll()
                 // Preflight requests must be allowed before auth is required.
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 // Every API endpoint (e.g. /api/auth/me, /api/vehicles) needs a valid token.
