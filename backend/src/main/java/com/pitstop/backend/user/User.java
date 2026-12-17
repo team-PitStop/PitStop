@@ -31,6 +31,13 @@ public class User {
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
+    // specs/001-guest-garage: a visitor trying Pit Stop with no account.
+    @Column(nullable = false)
+    private boolean guest = false;
+
+    @Column(name = "guest_expires_at")
+    private OffsetDateTime guestExpiresAt;
+
     protected User() {
         // Required by JPA.
     }
@@ -62,5 +69,21 @@ public class User {
 
     public OffsetDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public boolean isGuest() {
+        return guest;
+    }
+
+    public void setGuest(boolean guest) {
+        this.guest = guest;
+    }
+
+    public OffsetDateTime getGuestExpiresAt() {
+        return guestExpiresAt;
+    }
+
+    public void setGuestExpiresAt(OffsetDateTime guestExpiresAt) {
+        this.guestExpiresAt = guestExpiresAt;
     }
 }

@@ -14,6 +14,11 @@ function Layout({ children }) {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navbar />
+      {showFooter && localStorage.getItem('guest') && localStorage.getItem('token') && (
+        <div role="status" style={styles.guestBanner}>
+          You're trying Pit Stop with a guest garage. <a href="/register" style={{ fontWeight: 600 }}>Create a free account</a> to save it and share cars with family.
+        </div>
+      )}
       <main style={{
         flex: 1,
         maxWidth: '1200px',
@@ -33,6 +38,14 @@ function Layout({ children }) {
 }
 
 const styles = {
+  guestBanner: {
+    textAlign: 'center',
+    padding: '10px 16px',
+    backgroundColor: '#fff4d6',
+    color: '#5a4300',
+    borderBottom: '1px solid #f0d58a',
+    fontSize: '14px'
+  },
   footer: {
     textAlign: 'center',
     padding: '20px',
