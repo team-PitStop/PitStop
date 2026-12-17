@@ -132,7 +132,9 @@ function Garage() {
                                 <button className="btn-outline" style={{padding: '5px 10px', fontSize: '12px'}} onClick={() => navigate(`/vehicles/${v.id}/activity`)}>Activity</button>
                                 {!v.shared && (
                                     <>
-                                        <button className="btn-outline" style={{padding: '5px 10px', fontSize: '12px'}} onClick={() => { setVehicleToShare(v); setShareModalOpen(true); }}>Share</button>
+                                        {!localStorage.getItem('guest') && (
+                                            <button className="btn-outline" style={{padding: '5px 10px', fontSize: '12px'}} onClick={() => { setVehicleToShare(v); setShareModalOpen(true); }}>Share</button>
+                                        )}
                                         {hasCollaborators[v.id] && (
                                             <button className="btn-outline" style={{padding: '5px 10px', fontSize: '12px'}} onClick={() => { setVehicleToManage(v); setManageModalOpen(true); }}>Manage Collaborators</button>
                                         )}
