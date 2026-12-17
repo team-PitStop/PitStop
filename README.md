@@ -4,8 +4,8 @@
 
 ### 👉 https://pitstop.danielibarra.com
 
-No install, no setup, nothing to download. Register a free account, or try the demo login
-(`demo@pitstop.app` / `pitstop123`). Everything below is for people who want to *develop*
+No install, no setup, nothing to download. Register a free account, or press
+**Try Pit Stop without an account** on the login page for a private sample garage. Everything below is for people who want to *develop*
 Pit Stop; if you just want to *use* it, the link above is all you need.
 
 ---
@@ -25,7 +25,7 @@ Every account's data is private: collaborators only see vehicles explicitly shar
 
 ## Using it
 
-1. **Register** at the link above (or use the demo login), then log in.
+1. **Register** at the link above (or try it without an account), then log in.
 2. **Add a vehicle** from My Garage.
 3. **Log services** as you do them — the vehicle's mileage stays current automatically.
 4. **Schedule upcoming maintenance** and watch the dashboard for overdue alerts.

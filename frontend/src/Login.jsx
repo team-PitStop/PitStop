@@ -8,6 +8,18 @@ function Login() {
     const [message, setMessage] = useState('');
     const navigate = useNavigate();
 
+    // specs/001-guest-garage: a private sample garage with no account.
+    const tryAsGuest = async () => {
+        try {
+            const response = await axios.post('/api/auth/guest');
+            localStorage.setItem('token', response.data.token);
+            localStorage.setItem('guest', '1');
+            navigate('/dashboard');
+        } catch (err) {
+            setMessage(err.response?.data?.error || 'Could not start a guest garage');
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
@@ -16,6 +28,7 @@ function Login() {
                 password
             });
             localStorage.setItem('token', response.data.token);
+            localStorage.removeItem('guest');
             navigate('/dashboard');
         } catch (err) {
             setMessage(err.response?.data?.error || 'Login failed');
@@ -56,6 +69,15 @@ function Login() {
 
                     <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '8px' }}>Log In</button>
                 </form>
+
+                <div style={{ borderTop: '1px solid #ddd', marginTop: '20px', paddingTop: '16px', textAlign: 'center' }}>
+                    <p style={{ color: 'var(--text-light)', margin: '0 0 10px' }}>
+                        Just looking? Try Pit Stop with a sample car. No account needed.
+                    </p>
+                    <button type="button" className="btn-outline" style={{ width: '100%' }} onClick={tryAsGuest}>
+                        Try Pit Stop without an account
+                    </button>
+                </div>
             </div>
 
             <p className="auth-footnote">

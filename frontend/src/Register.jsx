@@ -11,13 +11,16 @@ function Register() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
+            // specs/001-guest-garage: a guest's token converts their garage in place.
+            const guestToken = localStorage.getItem('guest') ? localStorage.getItem('token') : null;
             const response = await axios.post('/api/auth/register', {
                 email,
                 password
-            });
+            }, guestToken ? { headers: { Authorization: `Bearer ${guestToken}` } } : undefined);
             
             // US-1b: Save token to session and redirect
             localStorage.setItem('token', response.data.token);
+            localStorage.removeItem('guest');
             navigate('/dashboard');
         } catch (err) {
             setMessage(err.response?.data?.error || "Signup failed");
@@ -29,7 +32,9 @@ function Register() {
             <div className="card">
                 <h1 style={{ fontSize: '28px', marginBottom: '4px' }}>PitStop Sign Up</h1>
                 <p style={{ color: 'var(--text-light)', marginTop: 0, marginBottom: '24px' }}>
-                    Create an account to start tracking your vehicles.
+                    {localStorage.getItem('guest')
+                        ? 'Create an account to keep your garage. Your cars and service history come with you.'
+                        : 'Create an account to start tracking your vehicles.'}
                 </p>
 
                 {message && (
